@@ -1,0 +1,60 @@
+:root {
+  --bg: #0f1419;
+  --surface: #1b232c;
+  --surface-2: #26313c;
+  --text: #e8edf2;
+  --muted: #95a3b2;
+  --accent: #97ce4c;
+  --danger: #e5484d;
+  --radius: 12px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+
+.app { max-width: 1200px; margin: 0 auto; padding: 32px 20px 48px; }
+
+.header { margin-bottom: 24px; }
+.header h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.header__subtitle { margin: 4px 0 0; color: var(--accent); font-weight: 600; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 24px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field--grow { flex: 1 1 320px; }
+.field label { font-size: 0.875rem; color: var(--muted); }
+.search { display: flex; gap: 8px; }
+
+input, select, button { font: inherit; border-radius: 8px; border: 1px solid var(--surface-2); }
+input, select { background: var(--surface); color: var(--text); padding: 10px 12px; }
+input { flex: 1; min-width: 0; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+button { cursor: pointer; padding: 10px 18px; background: var(--accent); color: #0f1419; font-weight: 600; border: none; }
+button:hover:not(:disabled) { filter: brightness(1.1); }
+button:disabled { cursor: not-allowed; opacity: 0.4; }
+
+.summary { color: var(--muted); margin: 0 0 12px; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+.card { height: 100%; background: var(--surface); border-radius: var(--radius); overflow: hidden; transition: transform 0.15s ease; }
+.card:hover { transform: translateY(-3px); }
+.card__image { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.card__body { padding: 12px 14px 16px; }
+.card__name { margin: 0 0 6px; font-size: 1.05rem; }
+.card__status, .card__species { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.card__status { display: flex; align-items: center; gap: 6px; }
+
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.status-dot--alive { background: var(--accent); }
+.status-dot--dead { background: var(--danger); }
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 32px; }
+
+.message { text-align: center; padding: 48px 16px; color: var(--muted); }
+.message--error { color: var(--text); }
+.message--error p { margin: 0 0 16px; }
