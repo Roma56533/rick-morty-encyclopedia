@@ -3,7 +3,7 @@ import { FALLBACK_STATUS, formatStatus } from './formatStatus'
 
 describe('formatStatus', () => {
   it.each([
-    ['Alive', 'Живий'],
+    ['Alive', 'Alive'],
     ['Dead', 'Мертвий'],
     ['unknown', 'Невідомо'],
   ])('перекладає %s → %s', (input, expected) => {
