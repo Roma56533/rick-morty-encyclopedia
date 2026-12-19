@@ -32,7 +32,7 @@ export default function App() {
       <main className="content">
         {status === 'loading' && (
           <p className="message" role="status">
-            лоадінг…
+            Завантаження…
           </p>
         )}
 
